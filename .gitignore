@@ -1,0 +1,52 @@
+## Visual Studio / .NET
+
+# Arquivos de build
+bin/
+obj/
+out/
+
+# Pasta do Visual Studio
+.vs/
+
+# Configurações de usuário
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# Cache / backups
+*.cache
+*.log
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.VC.VC.opendb
+
+# Pacotes NuGet (apenas cache, não os arquivos .nupkg criados para distribuição)
+*.nupkg
+*.snupkg
+*.nuspec
+*.psess
+*.vsp
+*.vspscc
+
+# Arquivos de publicação
+*.Publish.xml
+*.pubxml
+*.pubxml.user
+*.publishproj
+
+# Arquivos temporários do IIS/ASP.NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
