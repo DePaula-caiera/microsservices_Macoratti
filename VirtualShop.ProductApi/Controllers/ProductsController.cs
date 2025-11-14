@@ -26,7 +26,6 @@ public class ProductsController : ControllerBase
         return Ok(productsDto);
     }
 
-
     [HttpGet("{id}", Name = "GetProduct")]
     public async Task<ActionResult<ProductDTO>> Get(int id)
     {

@@ -32,7 +32,7 @@ public class ProductService : IProductService
     {
         var productsEntity = _mapper.Map<Product>(productDTO);
         await _productRepository.Create(productsEntity);
-        productDTO.CategoryId = productsEntity.CategoryId;
+        productDTO.Id = productsEntity.Id;
     }
 
     public async Task UpdateProduct(ProductDTO productDTO)

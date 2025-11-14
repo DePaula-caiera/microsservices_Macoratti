@@ -18,7 +18,7 @@ public class CategoriesController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<CategoryDTO>>> Get()
     {
-        var categoriesDto =await _categoryService.GetCategories();
+        var categoriesDto = await _categoryService.GetCategories();
         if(categoriesDto is null)
             return NotFound("Categories not found");
 
