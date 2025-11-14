@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using VirtualShop.ProductApi.DTOs;
+using VirtualShop.ProductApi.Models;
 using VirtualShop.ProductApi.Repositories;
 
 namespace VirtualShop.ProductApi.Services;
@@ -15,28 +16,34 @@ public class ProductService : IProductService
         _mapper = mapper;
     }
 
-    public Task<IEnumerable<ProductDTO>> GetProducts()
+    public async Task<IEnumerable<ProductDTO>> GetProducts()
     {
-        throw new NotImplementedException();
+        var productsEntity = await _productRepository.GetAll();
+        return _mapper.Map<IEnumerable<ProductDTO>>(productsEntity);
     }
 
-    public Task<ProductDTO> GetProductById(int id)
+    public async Task<ProductDTO> GetProductById(int id)
     {
-        throw new NotImplementedException();
+        var productsEntity = await _productRepository.GetById(id);
+        return _mapper.Map<ProductDTO>(productsEntity);
     }
 
-    public Task AddProduct(ProductDTO productDTO)
+    public async Task AddProduct(ProductDTO productDTO)
     {
-        throw new NotImplementedException();
+        var productsEntity = _mapper.Map<Product>(productDTO);
+        await _productRepository.Create(productsEntity);
+        productDTO.CategoryId = productsEntity.CategoryId;
     }
 
-    public Task UpdateProduct(ProductDTO productDTO)
+    public async Task UpdateProduct(ProductDTO productDTO)
     {
-        throw new NotImplementedException();
+        var productsEntity = _mapper.Map<Product>(productDTO);
+        await _productRepository.Update(productsEntity);
     }
 
-    public Task RemoveProduct(int id)
+    public async Task RemoveProduct(int id)
     {
-        throw new NotImplementedException();
+        var productsEntity = _productRepository.GetById(id).Result;
+        await _productRepository.Delete(productsEntity.CategoryId);
     }   
 }
